@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jung for Beginners</title>
+<meta name="claude:search" content="An interactive beginner's course on Carl Jung's analytical psychology. Readers click through a drawn cross-section of the psyche as an island in a deep sea, then work through short lessons on ego, persona, shadow, archetypes, anima and animus, the Self, individuation, psychological types, dreams and synchronicity, each with examples, short quotes from the Collected Works and quiz questions. Styled like an illuminated manuscript in lapis blue and vermilion; a study guide or explainer.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Spectral:wght@500;600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning: warm, curious, plain words
+   IDEA a page from an illuminated notebook of the soul, like Jung's own painted Red Book
+   PICTURE the psyche as an island in a deep sea: ego on top, shadow under the waterline, shared sea floor of archetypes, Self as the circle around it all
+   COLOUR white paper, lapis blue fields, vermilion accent, a little gold; night is the same sea in the dark
+   TYPE Spectral (display) + Source Sans 3 (text)
+   LAYOUT laptop: title band, then map left 55% with the reading panel right; phone: title, map, panel, lessons stacked */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1126);--ink:light-dark(#141a2e,#e9ecf6);--soft:light-dark(#4a5270,#aab2cc);--lapis:light-dark(#1f3fa6,#4f74e8);--lapisD:light-dark(#142a73,#0a1640);--ver:light-dark(#cf3b22,#ff6b4f);--gold:light-dark(#b8861b,#e2b44b);--panel:light-dark(#f2f4fb,#151c38);--line:light-dark(#d6dbea,#2a3359);--ok:light-dark(#1d7a4a,#5fd494)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Spectral,Georgia,serif;line-height:1.08;letter-spacing:-.02em;text-wrap:balance;margin:0 0 .4em}
+h1{font-size:clamp(34px,5vw,52px)}
+h2{font-size:clamp(28px,3.6vw,40px)}
+h3{font-size:21px}
+p{margin:0 0 .9em;max-width:68ch}
+a{color:var(--lapis)}
+.band{padding-block:clamp(28px,4vw,60px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.top{background:var(--lapis);color:#fff;padding-bottom:28px}
+.top p{color:#e4e9ff;font-size:18px}
+.top .src{font-size:14px;color:#c9d3ff;margin-top:6px}
+nav.scroll{position:sticky;top:0;z-index:5;background:var(--lapisD);display:flex;gap:4px;overflow-x:auto;padding:8px max(5vw,16px);align-items:center}
+nav.scroll a{flex:none;color:#e4e9ff;text-decoration:none;padding:8px 12px;border-radius:20px;font-size:15px;min-height:40px;display:flex;align-items:center}
+nav.scroll a:hover,nav.scroll a:focus-visible{background:rgba(255,255,255,.14);outline:none}
+nav .score{margin-left:auto;flex:none;color:#fff;font-weight:700;font-size:15px;padding-left:12px;white-space:nowrap}
+.map{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:28px;align-items:stretch}
+.fig{position:relative;min-height:520px;border-radius:14px;overflow:hidden;background:var(--panel)}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.fig svg text{font:600 14px "Source Sans 3",sans-serif;paint-order:stroke;stroke-width:4px;stroke-linejoin:round}
+.hit{cursor:pointer}
+.hit:focus{outline:none}
+.hit:focus-visible .ring,.hit.on .ring{stroke:var(--ver);stroke-width:3}
+.read{background:var(--panel);border-radius:14px;padding:24px;display:flex;flex-direction:column}
+.read .kick{color:var(--ver);font-weight:700;font-size:15px;margin-bottom:4px}
+.read .ex{border-left:3px solid var(--gold);padding:6px 0 6px 14px;margin:6px 0 14px;color:var(--soft)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:12px}
+button{font:inherit;cursor:pointer}
+.chip{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:22px;padding:8px 14px;min-height:44px;font-size:15px}
+.chip[aria-pressed=true]{background:var(--lapis);border-color:var(--lapis);color:#fff}
+.chip:focus-visible,.opt:focus-visible,.btn:focus-visible{outline:3px solid var(--ver);outline-offset:2px}
+section.band:nth-of-type(even){background:var(--panel)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start}
+.qt{font-family:Spectral,Georgia,serif;font-size:19px;line-height:1.45;margin:14px 0 16px;padding:4px 0 4px 18px;border-left:4px solid var(--ver);max-width:62ch}
+.qt cite{display:block;font:14px "Source Sans 3",sans-serif;color:var(--soft);margin-top:6px;font-style:normal}
+.note{font-size:15px;color:var(--soft);border:1px dashed var(--line);border-radius:10px;padding:10px 14px;margin:12px 0;max-width:68ch}
+.note b{color:var(--ver)}
+.cite{font-size:14px;color:var(--soft)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:16px}
+section.band:nth-of-type(odd) .card{background:var(--panel)}
+.card svg{width:44px;height:44px;display:block;margin-bottom:8px}
+.card p{font-size:16px;margin:0}
+.card .eg{color:var(--soft);font-size:15px;margin-top:8px}
+.quiz{margin-top:24px;border-top:2px solid var(--lapis);padding-top:16px;max-width:760px}
+.quiz .q{font-weight:700;margin-bottom:10px}
+.opts{display:grid;gap:8px}
+.opt{text-align:left;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;padding:10px 14px;min-height:44px;font-size:16px}
+.opt.right{border-color:var(--ok);box-shadow:inset 4px 0 0 var(--ok)}
+.opt.wrong{border-color:var(--ver);box-shadow:inset 4px 0 0 var(--ver)}
+.fb{margin-top:8px;font-size:16px;min-height:1.5em}
+.fb.r{color:var(--ok)}.fb.w{color:var(--ver)}
+.path{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;counter-reset:st;margin:18px 0}
+.stop{position:relative;padding-top:58px}
+.stop::before{content:"";position:absolute;top:22px;left:0;right:-10px;height:4px;background:var(--lapis)}
+.stop:last-child::before{right:50%}
+.stop .dot{position:absolute;top:8px;left:0;width:32px;height:32px;border-radius:50%;background:var(--bg);border:4px solid var(--lapis)}
+.stop:last-child .dot{background:var(--gold);border-color:var(--gold)}
+.stop h3{font-size:18px}
+.stop p{font-size:15px;color:var(--soft)}
+.types{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:center}
+.compass{width:100%;max-width:400px;aspect-ratio:1;margin:0 auto;display:block}
+.compass text{font:700 14px "Source Sans 3",sans-serif}
+.seg{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 14px}
+.out{background:var(--bg);border-radius:12px;padding:18px;border:1px solid var(--line)}
+section.band:nth-of-type(odd) .out{background:var(--panel)}
+.out h3{color:var(--lapis)}
+.steps{list-style:none;padding:0;margin:0;display:grid;gap:10px;counter-reset:s}
+.steps li{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px 14px 12px 52px;position:relative}
+.steps li::before{counter-increment:s;content:counter(s);position:absolute;left:14px;top:12px;width:26px;height:26px;border-radius:50%;background:var(--lapis);color:#fff;font-weight:700;font-size:14px;display:grid;place-items:center}
+.steps li[hidden]{display:none}
+.btn{border:0;background:var(--ver);color:#fff;border-radius:10px;padding:10px 18px;min-height:44px;font-weight:700;font-size:16px;margin-top:12px}
+.btn.ghost{background:transparent;color:var(--lapis);border:1px solid var(--lapis)}
+.scarab{width:100%;max-width:360px;display:block;margin:0 auto}
+.final{background:var(--lapis);color:#fff}
+.final p,.final .cite{color:#dfe6ff}
+.final .wrapq{background:var(--bg);color:var(--ink);border-radius:14px;padding:22px;margin-top:16px}
+.final .quiz{border-top:0;padding-top:0;margin-top:0}
+footer{padding:24px max(5vw,16px);font-size:14px;color:var(--soft);border-top:1px solid var(--line)}
+@media(max-width:860px){.map,.two,.types{grid-template-columns:minmax(0,1fr)}.fig{min-height:440px}}
+@media(max-width:600px){.path{grid-template-columns:minmax(0,1fr)}.stop{padding:0 0 0 48px}.stop::before{top:0;bottom:-10px;left:14px;right:auto;width:4px;height:auto}.stop:last-child::before{display:none}.stop .dot{top:0}body{font-size:16px}}
+@media(prefers-reduced-motion:no-preference){.glow{animation:pulse 4s ease-in-out infinite}@keyframes pulse{50%{opacity:.45}}}
+</style>
+</head>
+<body>
+<header class="band top">
+<div class="wrap">
+<h1>Carl Jung, from the ground up</h1>
+<p>Jung (1875–1961) was a Swiss psychiatrist who pictured the mind as far bigger than the part we're aware of. Start with the map below: tap any part of it, then work through the lessons and test yourself as you go.</p>
+<div class="src">Drawn from Jung's <i>Collected Works</i> (cited as CW plus volume). Quotes in red-ruled boxes are Jung's own words, checked against the text with paragraph numbers (§). Plain-language summaries are mine; dashed boxes mark where I've simplified or where Jungians disagree.</div>
+</div>
+</header>
+<nav class="scroll" aria-label="Lessons">
+<a href="#map">Map</a><a href="#ego">Ego & persona</a><a href="#shadow">Shadow</a><a href="#archetypes">Archetypes</a><a href="#anima">Anima & animus</a><a href="#self">Self & individuation</a><a href="#types">Types</a><a href="#dreams">Dreams</a><a href="#sync">Synchronicity</a><a href="#final">Final quiz</a>
+<span class="score" id="score">0 / 0 correct</span>
+</nav>
+
+<section class="band" id="map">
+<div class="wrap map">
+<div class="fig" id="psyche" role="img" aria-label="Cross-section of the psyche drawn as an island in a sea"><svg id="ps"></svg></div>
+<div class="read" aria-live="polite">
+<div class="kick" id="rk">The whole map</div>
+<h2 id="rt">The psyche</h2>
+<p id="rb"></p>
+<div class="ex" id="rx"></div>
+<div class="cite" id="rc"></div>
+<div class="chips" id="chips"></div>
+</div>
+</div>
+</section>
+
+<section class="band" id="ego">
+<div class="wrap two">
+<div>
+<h2>The ego is the part of you that says "I"</h2>
+<p>The ego is the centre of your conscious field: your sense of being a continuous person with a name, memories and plans. Jung's key point is that it is <b>a</b> centre, not <b>the</b> centre. It sits on top of a much larger psyche, the way an island sits on top of a mountain mostly under water.</p>
+<blockquote class="qt">“It forms, as it were, the centre of the field of consciousness; and, in so far as this comprises the empirical personality, the ego is the subject of all personal acts of consciousness.”<cite>CW 9ii, <i>Aion</i>, §1</cite></blockquote>
+<h2 style="margin-top:28px">The persona is the mask you wear for the world</h2>
+<p>"Persona" was the mask actors wore in Roman theatre. Yours is the role you play socially: the teacher voice, the polite customer smile, the confident LinkedIn self. Jung thought a persona is necessary and healthy. Trouble starts when you <b>identify</b> with it and forget there's anyone behind the mask.</p>
+<blockquote class="qt">“The persona is a complicated system of relations between the individual consciousness and society, fittingly enough a kind of mask, designed on the one hand to make a definite impression upon others, and, on the other, to conceal the true nature of the individual.”<cite>CW 7, <i>Two Essays on Analytical Psychology</i>, §305</cite></blockquote>
+</div>
+<div>
+<div class="card"><h3>Everyday example</h3><p>A doctor who is "the doctor" at dinner parties, with friends, even with their own children, has fused with the persona. When they retire, they may feel they've lost themselves, because the mask was doing the work of a personality.</p></div>
+<div class="note"><b>Try it.</b> List three roles you play in a week. Which one would be hardest to take off? That's often where your persona is thickest.</div>
+<div class="quiz" data-q="0"></div>
+</div>
+</div>
+</section>
+
+<section class="band" id="shadow">
+<div class="wrap two">
+<div>
+<h2>The shadow holds what you'd rather not be</h2>
+<p>Everything the ego pushes aside, because it doesn't fit our self-image, gathers in the <b>personal unconscious</b>. Its most personal face is the shadow: the traits we deny in ourselves. It isn't only bad. Unlived talents, anger that would be healthy, ambition we were told was rude: all of that can live in the shadow too.</p>
+<p>The giveaway is <b>projection</b>. We spot our own shadow outside, in other people, and react with outsized emotion. Jung considered facing the shadow the first, and hardest, step of inner work.</p>
+<blockquote class="qt">“Everyone carries a shadow, and the less it is embodied in the individual’s conscious life, the blacker and denser it is.”<cite>CW 11, <i>Psychology and Religion</i>, §131</cite></blockquote>
+<blockquote class="qt">“Projections change the world into the replica of one’s own unknown face.”<cite>CW 9ii, <i>Aion</i>, §17</cite></blockquote>
+<p>Clusters of emotionally charged memories and ideas he called <b>complexes</b>. You know one is "hit" when your reaction is bigger than the situation ("my mother complex got triggered").</p>
+<blockquote class="qt">“In a word, complexes behave like independent beings.”<cite>CW 8, <i>The Structure and Dynamics of the Psyche</i>, §253</cite></blockquote>
+</div>
+<div>
+<h3>Projection spotter</h3>
+<p>Pick the reaction that most likely points to your own shadow.</p>
+<div class="quiz" data-q="1"></div>
+<div class="quiz" data-q="2"></div>
+</div>
+</div>
+</section>
+
+<section class="band" id="archetypes">
+<div class="wrap">
+<h2>Archetypes are patterns everyone inherits</h2>
+<div class="two">
+<div>
+<p>Below the personal layer, Jung saw a <b>collective unconscious</b>: a layer shared by all humans. It's not made of memories but of built-in tendencies to experience life in typical patterns. He called these patterns <b>archetypes</b>. Think of them as riverbeds: the water (your actual experiences) is yours, but it flows in channels every human shares.</p>
+</div>
+<div>
+<p>Evidence, for Jung, was the way the same figures turn up independently in myths, religions, fairy tales, the dreams of patients and the fantasies of children around the world. The archetype itself can't be seen; we only see the <b>images</b> it produces.</p>
+<blockquote class="qt">“This collective unconscious does not develop individually but is inherited. It consists of pre-existent forms, the archetypes.”<cite>CW 9i, <i>The Archetypes and the Collective Unconscious</i>, §90</cite></blockquote>
+</div>
+</div>
+<div class="grid" id="arch"></div>
+<div class="note"><b>Simplified.</b> Jung named many more archetypes than these, and never gave a fixed list. Popular "12 archetypes" lists (Ruler, Lover, Jester…) come from later branding and personality writers, not from Jung.</div>
+<div class="quiz" data-q="3"></div>
+</div>
+</section>
+
+<section class="band" id="anima">
+<div class="wrap two">
+<div>
+<h2>Anima and animus: the inner other</h2>
+<p>Jung believed each person carries an inner figure of the opposite sex: the <b>anima</b> in a man, the <b>animus</b> in a woman. It acts as a bridge between the ego and the deeper unconscious, and it shows up in dreams, in creative inspiration, and, most dramatically, in falling in love: we project it onto a real person, who then seems fated, magical, perfect, until the projection wears off.</p>
+<blockquote class="qt">“…just as the man is compensated by a feminine element, so woman is compensated by a masculine one.”<cite>CW 9ii, <i>Aion</i>, §27</cite></blockquote>
+</div>
+<div>
+<div class="card"><h3>Example</h3><p>Someone keeps falling for unavailable, mysterious artists, and each time feels "this is the one." In Jung's terms, they may be projecting their own unlived creativity and depth onto the other person instead of developing it.</p></div>
+<div class="note"><b>Where Jungians disagree.</b> Jung's gender pairing reflects early-20th-century ideas about men and women. Many modern Jungians read anima and animus as "the inner other," a counterpart to the conscious personality that anyone can have, whatever their gender. This lesson teaches Jung's own version first, because that is what his books say, and offers the modern reading as a lens you can use.</div>
+<div class="quiz" data-q="4"></div>
+</div>
+</div>
+</section>
+
+<section class="band" id="self">
+<div class="wrap">
+<h2>The Self is the whole, and individuation is becoming it</h2>
+<div class="two">
+<p>The <b>Self</b> is both the centre and the totality of the psyche, conscious and unconscious together. The ego is to the Self roughly what the Earth is to the Sun: it moves around it. Jung saw the Self pictured in mandalas, circles, the divine child, and images of God, and he drew mandalas himself during his own crisis.</p>
+<p><b>Individuation</b> is the lifelong process of becoming who you actually are: not perfect, but whole. It mostly happens in the second half of life, and it moves roughly in the order below, though in reality the stops loop and overlap.</p>
+</div>
+<div class="path" id="path"></div>
+<div class="two"><blockquote class="qt">“The self is not only the centre, but also the whole circumference which embraces both conscious and unconscious.”<cite>CW 12, <i>Psychology and Alchemy</i>, §44</cite></blockquote><blockquote class="qt">“We could therefore translate individuation as ‘coming to selfhood’ or ‘self-realization.’”<cite>CW 7, <i>Two Essays on Analytical Psychology</i>, §266</cite></blockquote></div>
+<div class="note"><b>Simplified.</b> Jung never gave a fixed five-step sequence; this ordering is the one teachers commonly draw from <i>Two Essays</i>.</div>
+<div class="quiz" data-q="5"></div>
+</div>
+</section>
+
+<section class="band" id="types">
+<div class="wrap">
+<h2>Psychological types: your default way of meeting the world</h2>
+<p>In 1921 Jung described two <b>attitudes</b> (where your energy naturally flows) and four <b>functions</b> (how you take in and judge experience). Everyone uses all of them; one function tends to lead, and its opposite stays least developed, the "inferior" function, which often lives close to the shadow. Build a type below.</p>
+<div class="types">
+<div>
+<h3>Attitude</h3>
+<div class="seg" id="att"></div>
+<h3>Leading function</h3>
+<div class="seg" id="fn"></div>
+<div class="out" id="tout"></div>
+</div>
+<svg class="compass" id="comp" viewBox="0 0 400 400" role="img" aria-label="The four functions as a cross"></svg>
+</div>
+<div class="two"><blockquote class="qt">“Extraversion is characterized by interest in the external object, responsiveness, and a ready acceptance of external happenings.”<cite>CW 6, <i>Psychological Types</i>, §972</cite></blockquote><blockquote class="qt">“Introversion, on the other hand, being directed not to the object but to the subject, and not being oriented by the object, is not so easy to put into perspective.”<cite>CW 6, <i>Psychological Types</i>, §976</cite></blockquote></div>
+<div class="note"><b>Not the Myers-Briggs.</b> The MBTI was built later by Katharine Briggs and Isabel Myers from Jung's book and adds its own rules. Jung meant types as a compass for orientation, not boxes for people.</div>
+<div class="quiz" data-q="6"></div>
+</div>
+</section>
+
+<section class="band" id="dreams">
+<div class="wrap two">
+<div>
+<h2>Dreams speak in pictures, and they balance you</h2>
+<p>For Jung a dream isn't a disguise hiding a forbidden wish (Freud's view). It is a natural, honest picture of your inner situation, told in symbols. Its main job is <b>compensation</b>: showing what the conscious attitude is leaving out. A person who acts superior may dream of being small; someone who undervalues themselves may dream of being crowned.</p>
+<p>He read dreams in two ways: <b>associations</b> (what does this image mean to you personally?) and <b>amplification</b> (where does it appear in myths, fairy tales and religion?). And he preferred reading a <b>series</b> of dreams over one alone.</p>
+<blockquote class="qt">“Dreams, I maintain, are compensatory to the conscious situation of the moment.”<cite>CW 8, <i>The Structure and Dynamics of the Psyche</i>, §487</cite></blockquote><blockquote class="qt">“The dream is a little hidden door in the innermost and most secret recesses of the soul.”<cite>CW 10, <i>Civilization in Transition</i>, §304</cite></blockquote>
+</div>
+<div>
+<h3>Work through a dream</h3>
+<p>A made-up example dream: <i>"I'm late for a train in a station I don't know. My suitcase is full of someone else's clothes. The train leaves without me."</i></p>
+<ol class="steps" id="dsteps"></ol>
+<button class="btn" id="dnext">Show next step</button> <button class="btn ghost" id="dreset">Start over</button>
+<div class="quiz" data-q="7"></div>
+</div>
+</div>
+</section>
+
+<section class="band" id="sync">
+<div class="wrap two">
+<div>
+<h2>Synchronicity: meaningful coincidence</h2>
+<p>Synchronicity is Jung's word for two events that are linked by <b>meaning</b>, not by cause. His best-known case: a young woman, stuck in therapy because of her very rational outlook, was telling him a dream in which she was given a golden scarab, the Egyptian symbol of rebirth. Just then something tapped at the window behind him. Jung opened it and caught a rose-chafer, the nearest thing to a golden scarab in Switzerland.</p>
+<blockquote class="qt">“I handed the beetle to my patient with the words, ‘Here is your scarab.’ This experience punctured the desired hole in her rationalism and broke the ice of her intellectual resistance.”<cite>CW 8, §982</cite></blockquote>
+<p>Jung thought these moments cluster when an archetype is strongly activated, such as during crises, deaths or major transitions.</p>
+<blockquote class="qt">“Synchronicity therefore means the simultaneous occurrence of a certain psychic state with one or more external events which appear as meaningful parallels to the momentary subjective state.”<cite>CW 8, “Synchronicity: An Acausal Connecting Principle”, §850</cite></blockquote>
+<div class="note"><b>Handle with care.</b> This is Jung's most controversial idea. There's no scientific evidence for an acausal principle, and psychologists explain such experiences through chance and our habit of noticing patterns. You can still use the idea as Jung often did: as an invitation to ask what a striking coincidence means to you.</div>
+</div>
+<div>
+<svg class="scarab" viewBox="0 0 360 300" role="img" aria-label="A scarab beetle at a window">
+<rect x="20" y="20" width="320" height="260" rx="10" fill="var(--panel)" stroke="var(--lapis)" stroke-width="6"/>
+<line x1="180" y1="20" x2="180" y2="280" stroke="var(--lapis)" stroke-width="6"/><line x1="20" y1="150" x2="340" y2="150" stroke="var(--lapis)" stroke-width="6"/>
+<circle cx="280" cy="70" r="26" fill="var(--gold)" opacity=".35" class="glow"/>
+<g transform="translate(200 172) rotate(-18)">
+<g stroke="var(--ink)" stroke-width="4" stroke-linecap="round"><path d="M-20 -14 L-44 -30 M-24 4 L-50 4 M-20 20 L-42 40 M20 -14 L44 -30 M24 4 L50 4 M20 20 L42 40"/></g>
+<ellipse cx="0" cy="10" rx="30" ry="40" fill="var(--gold)"/><path d="M0 -26 L0 50" stroke="var(--lapisD)" stroke-width="3"/>
+<ellipse cx="-9" cy="0" rx="9" ry="22" fill="#fff" opacity=".3"/>
+<ellipse cx="0" cy="-34" rx="17" ry="12" fill="var(--lapisD)"/>
+<path d="M-8 -44 L-14 -58 M8 -44 L14 -58" stroke="var(--ink)" stroke-width="3" stroke-linecap="round"/>
+</g>
+</svg>
+<div class="quiz" data-q="8"></div>
+</div>
+</div>
+</section>
+
+<section class="band final" id="final">
+<div class="wrap">
+<h2>Final quiz</h2>
+<p>Ten questions across everything above. Your answers stay in this browser so you can come back.</p>
+<div class="wrapq"><div id="fq"></div>
+<button class="btn ghost" id="qreset">Clear all my answers</button></div>
+</div>
+</section>
+
+<footer>Sources: C.G. Jung, <i>Collected Works</i>, Princeton/Bollingen: CW 6 <i>Psychological Types</i>; CW 7 <i>Two Essays</i>; CW 8 <i>Structure and Dynamics of the Psyche</i>; CW 9i <i>Archetypes and the Collective Unconscious</i>; CW 9ii <i>Aion</i>; CW 10 <i>Civilization in Transition</i>; CW 11 <i>Psychology and Religion</i>; CW 12 <i>Psychology and Alchemy</i>. Quotes checked against the Complete Digital Edition; § is Jung's paragraph number, the same in every printing. The example dream, the everyday examples and the quiz are written for this page.</footer>
+
+<script>
+{
+const L={
+ psyche:{k:"The whole map",t:"The psyche",b:"Jung's word for the whole mind: everything conscious and unconscious. Picture an island in the sea. What's above water is what you know about yourself. Most of the mountain is below, and at the bottom it joins the sea floor that every other island stands on too.",x:"Jung's own image: \u201cJust as the sea stretches its broad tongues between the continents and laps them round like islands, so our original unconsciousness presses round our individual consciousness.\u201d",c:"CW 10, §285."},
+ ego:{k:"Above the water",t:"Ego and consciousness",b:"The ego is the centre of what you're aware of right now: the \"I\" that remembers, decides and has a name. Consciousness is the lit part of the island.",x:"When you say \"I'm not myself today\", the ego is noticing that something from below the waterline is steering.",c:"CW 9ii, Aion, ch. 1."},
+ persona:{k:"The shoreline",t:"Persona",b:"The social mask: the face of the island that people see from their boats. It's a compromise between who you are and what society expects.",x:"The voice you use on a job interview is persona. Useful, as long as you don't forget it's a mask.",c:"CW 7, Two Essays."},
+ pu:{k:"Just below the surface",t:"Personal unconscious",b:"Things that were once conscious or nearly so: forgotten memories, things you'd rather not think about, half-noticed impressions. They're organised into emotionally charged clusters called complexes.",x:"A song from a breakup can flood you with feeling before you even remember why. That's a complex being touched.",c:"CW 8, \"A Review of the Complex Theory\"."},
+ shadow:{k:"In the shallows",t:"The shadow",b:"The parts of yourself you don't want to see. It usually appears as a same-sex figure in dreams and gets projected onto people who irritate you far more than they should.",x:"A person who prides themselves on being generous finds misers unbearable. The intensity is the clue.",c:"CW 9ii, Aion, ch. 2."},
+ cu:{k:"The deep sea floor",t:"Collective unconscious",b:"The layer every human shares. It isn't learned; it's the inherited structure of the human mind, full of archetypes: typical patterns like the Mother, the Hero, the Trickster.",x:"Why do cultures that never met all tell stories of a great flood, a hero's journey, or a wise old guide? Jung's answer: the same sea floor.",c:"CW 9i, \"The Concept of the Collective Unconscious\"."},
+ anima:{k:"Between the layers",t:"Anima / animus",b:"The inner figure of the other sex, a guide between the ego and the deep unconscious. When projected, it makes someone seem irresistibly fated.",x:"Love at first sight, in Jung's view, is often a projection of the anima or animus.",c:"CW 9ii, Aion, ch. 3."},
+ self:{k:"The circle around it all",t:"The Self",b:"Both the centre and the whole circle of the psyche. The ego is a small part that the Self contains. Jung saw the Self pictured in mandalas: circles with a centre.",x:"Moments when life feels deeply meaningful and \"right\", as if you're living the life that's yours, are touches of the Self.",c:"CW 9ii, Aion, ch. 4."}
+};
+const order=["psyche","ego","persona","pu","shadow","anima","cu","self"];
+const names={psyche:"Whole psyche",ego:"Ego",persona:"Persona",pu:"Personal unconscious",shadow:"Shadow",anima:"Anima / animus",cu:"Collective unconscious",self:"Self"};
+let cur="psyche";
+const chips=document.getElementById("chips");
+chips.innerHTML=order.map(k=>`<button class="chip" data-k="${k}" aria-pressed="false">${names[k]}</button>`).join("");
+const show=k=>{cur=k;const d=L[k];rk.textContent=d.k;rt.textContent=d.t;rb.textContent=d.b;rx.textContent=d.x;rc.textContent=d.c;
+ chips.querySelectorAll(".chip").forEach(c=>c.setAttribute("aria-pressed",c.dataset.k===k));
+ ps.querySelectorAll(".hit").forEach(h=>h.classList.toggle("on",h.dataset.k===k));};
+const [rk,rt,rb,rx,rc]=["rk","rt","rb","rx","rc"].map(i=>document.getElementById(i));
+chips.addEventListener("click",e=>{const b=e.target.closest(".chip");if(b)show(b.dataset.k)});
+const ps=document.getElementById("ps");
+const draw=()=>{
+ const W=ps.clientWidth,H=ps.clientHeight;if(!W||!H)return;
+ const wl=H*.34,deep=H*.68,cx=W*.5,small=W<520;
+ const isl=(x,w,top,col,op)=>`<path d="M${x-w} ${H} C${x-w*.8} ${deep} ${x-w*.45} ${wl+10} ${x-w*.3} ${wl} C${x-w*.2} ${top+30} ${x-w*.1} ${top} ${x} ${top} C${x+w*.12} ${top} ${x+w*.22} ${top+30} ${x+w*.3} ${wl} C${x+w*.45} ${wl+10} ${x+w*.8} ${deep} ${x+w} ${H} Z" fill="${col}" opacity="${op}"/>`;
+ const iw=Math.min(W*.3,230),top=H*.12;
+ let s=`<defs><linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a63d4"/><stop offset=".45" stop-color="#1f3fa6"/><stop offset="1" stop-color="#0b1846"/></linearGradient><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbe9c8"/><stop offset="1" stop-color="#fff7ea"/></linearGradient><radialGradient id="sun"><stop offset="0" stop-color="#ffd36b"/><stop offset="1" stop-color="#ffd36b" stop-opacity="0"/></radialGradient></defs>`;
+ s+=`<g class="hit" data-k="psyche" tabindex="0" role="button" aria-label="Whole psyche"><rect width="${W}" height="${wl}" fill="url(#sky)"/><circle cx="${W*.86}" cy="${H*.09}" r="${H*.09}" fill="url(#sun)"/></g>`;
+ s+=`<rect y="${wl}" width="${W}" height="${H-wl}" fill="url(#sea)"/>`;
+ s+=isl(W*.07,W*.1,wl-14,"#4c6a5a",.85)+isl(W*.94,W*.09,wl-22,"#4c6a5a",.85);
+ const cuG=`<g class="hit" data-k="cu" tabindex="0" role="button" aria-label="Collective unconscious"><rect y="${deep}" width="${W}" height="${H-deep}" fill="#081236" opacity=".6"/><rect class="ring" x="2" y="${deep}" width="${W-4}" height="${H-deep-2}" fill="none" stroke="none"/></g>`;
+ s+=`<g class="hit" data-k="pu" tabindex="0" role="button" aria-label="Personal unconscious">${isl(cx,iw,top,"#2f5b48",1)}<path class="ring" d="M${cx-iw*.62} ${wl+6} L${cx+iw*.62} ${wl+6} L${cx+iw*.82} ${deep} L${cx-iw*.82} ${deep} Z" fill="#14324a" opacity=".55" stroke="none"/></g>`;
+ s+=`<g class="hit" data-k="ego" tabindex="0" role="button" aria-label="Ego"><path d="M${cx-iw*.3} ${wl} C${cx-iw*.2} ${top+30} ${cx-iw*.1} ${top} ${cx} ${top} C${cx+iw*.12} ${top} ${cx+iw*.22} ${top+30} ${cx+iw*.3} ${wl} Z" fill="#5f9a62"/><path d="M${cx} ${top} C${cx+iw*.12} ${top} ${cx+iw*.22} ${top+30} ${cx+iw*.3} ${wl} L${cx+iw*.1} ${wl} Z" fill="#3f7a4a"/><circle class="ring" cx="${cx}" cy="${top+(wl-top)*.45}" r="${Math.max(9,iw*.07)}" fill="#ffd36b" stroke="#fff" stroke-width="2"/></g>`;
+ s+=`<g class="hit" data-k="persona" tabindex="0" role="button" aria-label="Persona"><rect class="ring" x="${cx-iw*.36}" y="${wl-9}" width="${iw*.72}" height="16" rx="8" fill="#e8d6ae" stroke="#fff" stroke-width="1"/></g>`;
+ s+=cuG;
+ const sy=wl+(deep-wl)*.45;
+ s+=`<g class="hit" data-k="shadow" tabindex="0" role="button" aria-label="Shadow"><g transform="translate(${cx-iw*.25} ${sy})"><circle cy="-22" r="11" fill="#050a1e"/><path d="M-14 -8 Q0 -14 14 -8 L18 30 L-18 30 Z" fill="#050a1e"/><circle class="ring" r="36" cy="4" fill="none" stroke="none"/></g></g>`;
+ s+=`<g class="hit" data-k="anima" tabindex="0" role="button" aria-label="Anima and animus"><g transform="translate(${cx+iw*.3} ${sy+10})"><path d="M0 -26 C14 -18 14 6 0 28 C-14 6 -14 -18 0 -26 Z" fill="#ff8a6e"/><circle cy="-34" r="9" fill="#ff8a6e"/><circle class="ring" r="36" cy="-2" fill="none" stroke="none"/></g></g>`;
+ const glyphs=["M-12 0a12 12 0 1 0 24 0a12 12 0 1 0-24 0","M0-13L13 10H-13Z","M-11-11H11V11H-11Z","M0-13L4-4L13-4L6 2L9 12L0 6L-9 12L-6 2L-13-4L-4-4Z","M-13 0Q0-18 13 0Q0 18-13 0Z"];
+ const n=small?5:7;for(let i=0;i<n;i++){const gx=W*(.08+.84*i/(n-1)),gy=deep+(H-deep)*(.55+.18*Math.sin(i*1.7));s+=`<path d="${glyphs[i%5]}" transform="translate(${gx} ${gy})" fill="none" stroke="#e2b44b" stroke-width="2.5" opacity=".9"/>`}
+ const R=Math.min(W,H)*.47;
+ s+=`<g class="hit" data-k="self" tabindex="0" role="button" aria-label="Self"><circle class="ring glow" cx="${cx}" cy="${H*.52}" r="${R}" fill="none" stroke="#e2b44b" stroke-width="2" stroke-dasharray="6 7"/><circle cx="${cx}" cy="${H-30}" r="13" fill="#e2b44b"/><circle cx="${cx}" cy="${H-30}" r="22" fill="none" stroke="#e2b44b" stroke-width="2"/></g>`;
+ const lab=(x,y,t,a,dark)=>`<text x="${x}" y="${y}" text-anchor="${a}" fill="${dark?'#141a2e':'#fff'}" stroke="${dark?'#fff7ea':'#0b1846'}" pointer-events="none">${t}</text>`;
+ const lx=small?14:W*.04;
+ s+=lab(cx+Math.max(9,iw*.07)+8,top+(wl-top)*.45+5,"Ego","start",1);
+ s+=lab(lx,wl-12,"Consciousness","start",1);
+ s+=lab(cx+iw*.4,wl+5,"Persona","start",0);
+ s+=lab(lx,wl+26,small?"Personal uncon.":"Personal unconscious","start",0);
+ s+=lab(cx-iw*.25,sy+52,"Shadow","middle",0);
+ s+=lab(cx+iw*.3,sy+52,small?"Anima/us":"Anima / animus","middle",0);
+ s+=lab(lx,deep+24,"Collective unconscious","start",0);
+ s+=lab(cx+30,H-24,"Self","start",0);
+ ps.innerHTML=s;show(cur);
+};
+const psRO=new ResizeObserver(draw);psRO.observe(ps);
+ps.addEventListener("click",e=>{const h=e.target.closest(".hit");if(h)show(h.dataset.k)});
+ps.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.closest(".hit")){e.preventDefault();show(e.target.closest(".hit").dataset.k)}});
+
+const A=[
+ ["Mother","Nourishing and devouring: shelter, nature, the Church, the homeland.","Fairy-tale good fairies and wicked witches are two faces of it.",'<circle cx="22" cy="24" r="16" fill="none" stroke="var(--lapis)" stroke-width="3"/><circle cx="22" cy="28" r="7" fill="var(--ver)"/>'],
+ ["Child","New beginnings, the future, vulnerability with great power.","Baby Moses, the infant Krishna, the divine child in a manger.",'<circle cx="22" cy="22" r="8" fill="var(--gold)"/><path d="M22 4v6M22 34v6M4 22h6M34 22h6" stroke="var(--gold)" stroke-width="3"/>'],
+ ["Hero","The ego setting out to face the unknown and return changed.","Gilgamesh, Odysseus, Luke Skywalker.",'<path d="M22 4v28M14 26h16M22 32v8" stroke="var(--lapis)" stroke-width="3"/><path d="M18 4h8" stroke="var(--ver)" stroke-width="3"/>'],
+ ["Wise old man","Spirit and meaning, appearing when the hero is stuck.","Merlin, Gandalf, the hermit who gives advice.",'<path d="M10 40L22 6L34 40Z" fill="none" stroke="var(--lapis)" stroke-width="3"/><circle cx="22" cy="18" r="4" fill="var(--gold)"/>'],
+ ["Trickster","Breaks rules, upsets order, and so makes renewal possible.","Hermes, Loki, Coyote, the court jester.",'<path d="M6 30Q14 6 22 22T38 14" fill="none" stroke="var(--ver)" stroke-width="3"/>'],
+ ["Shadow","The rejected, unknown side: personal and collective.","Mr Hyde to Dr Jekyll; the evil twin.",'<circle cx="18" cy="22" r="13" fill="var(--lapis)"/><circle cx="26" cy="22" r="13" fill="var(--ink)" opacity=".7"/>'],
+ ["Anima / animus","The inner other; guide toward the depths.","Beatrice guiding Dante; the mysterious stranger.",'<path d="M22 8C34 14 34 30 22 38C10 30 10 14 22 8Z" fill="none" stroke="var(--ver)" stroke-width="3"/>'],
+ ["Self","Wholeness and order: the centre of the whole psyche.","Mandalas, the quaternity, a circle with a centre.",'<circle cx="22" cy="22" r="17" fill="none" stroke="var(--gold)" stroke-width="3"/><rect x="13" y="13" width="18" height="18" fill="none" stroke="var(--lapis)" stroke-width="2" transform="rotate(45 22 22)"/><circle cx="22" cy="22" r="3" fill="var(--ver)"/>']
+];
+document.getElementById("arch").innerHTML=A.map(a=>`<div class="card"><svg viewBox="0 0 44 44" aria-hidden="true">${a[3]}</svg><h3>${a[0]}</h3><p>${a[1]}</p><p class="eg">${a[2]}</p></div>`).join("");
+
+const P=[["Loosen the persona","Notice where the mask has become the face."],["Meet the shadow","Take back projections; own what you've disowned."],["Meet anima / animus","Relate to the inner other instead of projecting it."],["Wise figures","Meet images of meaning without being inflated by them."],["The Self","A new centre beyond the ego: wholeness, not perfection."]];
+document.getElementById("path").innerHTML=P.map(p=>`<div class="stop"><span class="dot"></span><h3>${p[0]}</h3><p>${p[1]}</p></div>`).join("");
+
+const TD={
+ "E-T":"Lives by objective rules and facts in the world: plans, systems, procedures. Can steamroll feelings, their own and others'.",
+ "I-T":"Follows ideas inward: builds theories, wants to understand rather than act. Can seem distant or stubborn about their own framework.",
+ "E-F":"Tunes to shared values and harmony: knows what's fitting in a situation and makes people feel at ease. Can lose their own view to the group's.",
+ "I-F":"Deep, quiet feeling that rarely shows. Strong inner values, \"still waters run deep\". Often misread as cold.",
+ "E-S":"Lives for concrete experience: food, sport, beauty, the moment. Realistic and practical. May miss meanings and possibilities.",
+ "I-S":"Takes in the world through a rich inner impression of it: notices the subjective feel of things. Often artistic, can seem absorbed.",
+ "E-I":"Sees possibilities in the outer world: new ventures, people, trends. Restless once a thing is established.",
+ "I-I":"Sees possibilities in the inner world: images, visions, symbols. The mystic, the dreamer, the visionary artist."
+};
+const FN={T:"Thinking",F:"Feeling",S:"Sensation",I:"Intuition"},OPP={T:"F",F:"T",S:"I",I:"S"},FD={T:"what is it, logically?",F:"what is it worth?",S:"what is actually here?",I:"where could it go?"};
+let att="I",fn="T";
+const segA=document.getElementById("att"),segF=document.getElementById("fn"),tout=document.getElementById("tout"),comp=document.getElementById("comp");
+const renderT=()=>{
+ segA.innerHTML=[["E","Extraversion: energy flows out"],["I","Introversion: energy flows in"]].map(([k,t])=>`<button class="chip" data-a="${k}" aria-pressed="${att===k}">${t}</button>`).join("");
+ segF.innerHTML=Object.keys(FN).map(k=>`<button class="chip" data-f="${k}" aria-pressed="${fn===k}">${FN[k]}</button>`).join("");
+ const inf=OPP[fn];
+ tout.innerHTML=`<h3>${att==="E"?"Extraverted":"Introverted"} ${FN[fn]}</h3><p>${TD[att+"-"+fn]}</p><p class="cite">Leading function asks "${FD[fn]}" Its opposite, <b>${FN[inf]}</b>, is the inferior function: clumsy, touchy, and a door into the unconscious.</p>`;
+ const pos={};const ax=(fn==="T"||fn==="F")?["T","F","S","I"]:["S","I","T","F"];
+ pos[ax[0]]=[200,66];pos[ax[1]]=[200,334];pos[ax[2]]=[66,200];pos[ax[3]]=[334,200];
+ let s=`<circle cx="200" cy="200" r="134" fill="none" stroke="var(--line)" stroke-width="2"/><line x1="200" y1="66" x2="200" y2="334" stroke="var(--lapis)" stroke-width="4"/><line x1="66" y1="200" x2="334" y2="200" stroke="var(--line)" stroke-width="3"/><circle cx="200" cy="200" r="10" fill="var(--gold)"/>`;
+ for(const k in pos){const [x,y]=pos[k],role=k===fn?"lead":k===inf?"inferior":"aux";const col=role==="lead"?"var(--ver)":role==="inferior"?"var(--soft)":"var(--lapis)";
+  s+=`<circle cx="${x}" cy="${y}" r="${role==="lead"?46:40}" fill="${role==="lead"?col:"var(--bg)"}" stroke="${col}" stroke-width="3"/><text x="${x}" y="${y+5}" text-anchor="middle" fill="${role==="lead"?"#fff":col}">${FN[k]}</text>`;}
+ s+=`<text x="254" y="40" fill="var(--ver)">leads</text><text x="248" y="374" fill="var(--soft)">inferior</text>`;
+ comp.innerHTML=s;
+};
+segA.addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(b){att=b.dataset.a;renderT()}});
+segF.addEventListener("click",e=>{const b=e.target.closest("[data-f]");if(b){fn=b.dataset.f;renderT()}});
+renderT();
+
+const DS=[
+ "<b>Notice the feeling.</b> Anxious, rushed, out of place. The feeling tone is often the most reliable clue.",
+ "<b>Personal associations.</b> Ask the dreamer: what do trains mean to you? Perhaps \"the career track everyone else is on.\" Whose clothes? \"My father's.\"",
+ "<b>Amplification.</b> Journeys and missed departures are ancient images of life transitions. Carrying someone else's baggage is a common image for living out another person's expectations.",
+ "<b>Compensation.</b> What is the conscious attitude missing? If the dreamer insists they're happy on the path their father chose, the dream offers a correction: you may be carrying his life, not yours.",
+ "<b>Hold it lightly.</b> Jung warned against fixed symbol dictionaries. The \"right\" reading is the one that clicks for the dreamer and is confirmed by later dreams."
+];
+let ds=1;const dl=document.getElementById("dsteps"),dn=document.getElementById("dnext");
+const renderD=()=>{dl.innerHTML=DS.map((t,i)=>`<li${i<ds?"":" hidden"}>${t}</li>`).join("");dn.hidden=ds>=DS.length};
+dn.addEventListener("click",()=>{ds++;renderD()});
+document.getElementById("dreset").addEventListener("click",()=>{ds=1;renderD()});
+renderD();
+
+const Q=[
+ ["A manager who can only be \"the boss\", even at home with friends, has most likely…",["Lost touch with their shadow","Identified with their persona","Developed a strong Self","Become an introvert"],1,"Right: the mask has become the face. Jung saw that as the persona taking over the personality."],
+ ["You find a coworker's bragging unbearable, much more than others seem to. Jung would ask first…",["Whether the coworker is a narcissist","Whether you're an extravert","Whether you deny your own wish to be seen","Whether you had this dream before"],2,"Right: an outsized emotional reaction is the classic sign of projecting your own shadow."],
+ ["Which best describes a complex?",["A medical diagnosis","An emotionally charged cluster of memories and ideas","An inherited archetype","A type of dream"],1,"Right. Complexes live in the personal unconscious and can \"take over\" the ego for a moment."],
+ ["What do archetypes belong to?",["The personal unconscious","The persona","The collective unconscious","Consciousness"],2,"Right: they're the shared, inherited patterns of the deepest layer."],
+ ["In Jung's view, falling madly in love at first sight often involves…",["Projecting the anima or animus","Introverted feeling","A synchronicity","Identifying with the persona"],0,"Right: the inner other is projected onto a real person, who then seems fated."],
+ ["The Self is…",["Another word for the ego","The centre and the whole of the psyche","The part of you others see","Your dominant function"],1,"Right: the ego is a part; the Self is the whole and its centre."],
+ ["If someone's leading function is Thinking, their inferior function is…",["Intuition","Sensation","Feeling","Extraversion"],2,"Right: Thinking and Feeling are opposites, as are Sensation and Intuition."],
+ ["For Jung, a dream's main job is usually to…",["Disguise a forbidden wish","Predict the future","Compensate for a one-sided conscious attitude","Replay the day's events"],2,"Right. The disguised-wish view is Freud's, which Jung disagreed with."],
+ ["Synchronicity means two events are connected by…",["Cause and effect","Meaning, without a cause","Pure chance with no meaning","A shared dream"],1,"Right: an \"acausal connecting principle\", in Jung's phrase."],
+ ["Individuation aims at…",["Perfection","Wholeness: becoming who you actually are","Getting rid of the shadow","Becoming more extraverted"],1,"Right: wholeness, including the dark parts, not perfection."]
+];
+const KEY="jung-quiz-v1";let ans={};try{ans=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){ans={}}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(ans))}catch(e){}};
+const qHTML=(i,pre)=>{const q=Q[i];return `<div class="q">${pre||""}${q[0]}</div><div class="opts">${q[1].map((o,j)=>`<button class="opt" data-i="${i}" data-j="${j}">${o}</button>`).join("")}</div><div class="fb" aria-live="polite"></div>`};
+const used=new Set();
+document.querySelectorAll(".quiz[data-q]").forEach(el=>{const i=+el.dataset.q;used.add(i);el.dataset.i=i;el.innerHTML=qHTML(i,"Check yourself: ")});
+document.getElementById("fq").innerHTML=Q.map((q,i)=>`<div class="quiz" data-i="${i}">${qHTML(i,(i+1)+". ")}</div>`).join("");
+const paint=()=>{
+ document.querySelectorAll(".quiz[data-i]").forEach(el=>{const i=+el.dataset.i,a=ans[i],q=Q[i],fb=el.querySelector(".fb");
+  el.querySelectorAll(".opt").forEach(b=>{const j=+b.dataset.j;b.classList.toggle("right",a!==undefined&&j===q[2]);b.classList.toggle("wrong",a===j&&j!==q[2])});
+  if(a===undefined){fb.textContent="";fb.className="fb"}else if(a===q[2]){fb.textContent=q[3];fb.className="fb r"}else{fb.textContent="Not quite. The highlighted answer is right; "+q[3].replace(/^Right[.:]\s*/,"").replace(/^./,c=>c.toLowerCase());fb.className="fb w"}});
+ const n=Object.keys(ans).length,c=Object.keys(ans).filter(i=>ans[i]===Q[i][2]).length;
+ document.getElementById("score").textContent=`${c} / ${n} correct · ${Q.length-n} left`;
+};
+document.addEventListener("click",e=>{const b=e.target.closest(".opt");if(!b)return;ans[b.dataset.i]=+b.dataset.j;save();paint()});
+document.getElementById("qreset").addEventListener("click",()=>{ans={};save();paint()});
+paint();
+}
+</script>
+</body>
+</html>
