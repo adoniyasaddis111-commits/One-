@@ -9,3 +9,7 @@ It covers the psyche, ego, persona, personal and collective unconscious, complex
 ## Daily Jung widget
 
 `widget/index.html` is a small companion card: one idea a day from the course, with a plain definition, a cited quote, a reflection question and a note box (saved in your browser only). A drawing of the psyche as an island marks where the idea lives. Use Previous and Today to browse earlier days.
+
+## Daily Jung iPhone widget
+
+`jung-widget/` holds the source of the same daily card as a Home and Lock Screen widget for the Claude app on iPhone and iPad (iOS 26.4 or later): `widget.js` (layout and the 15 ideas, with shortened quotes) and `widget.json` (its settings). It picks the same idea for each date as `widget/index.html`.
