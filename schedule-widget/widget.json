@@ -1,0 +1,41 @@
+{
+ "skill": "55f45c6a.898761db",
+ "harness": "1.1",
+ "name": "My day",
+ "prompt": "I want my daily schedule, important things I need to pay attention etc widget (today's and tomorrow's events from Google Calendar, with what needs attention: clashes and all-day items)",
+ "look": {
+  "level": 3,
+  "style": "Departure board",
+  "idea": "What's on today and what needs attention",
+  "hero": "the event on now or next, with a countdown in its last hour, over a board of the day's events",
+  "archetype": "color-coded list",
+  "palette": "mist blue ground, navy ink, cobalt accent, red for clashes; deep navy at night",
+  "type": "default, board rows 13 over 13"
+ },
+ "hosts": [
+  "www.google.com"
+ ],
+ "location": false,
+ "settings": [],
+ "connector": {
+  "name": "Google Calendar",
+  "tools": [
+   "list_events"
+  ],
+  "reads": [
+   "list_events"
+  ]
+ },
+ "updates": [
+  {
+   "kind": "poll",
+   "origin": "inferred",
+   "minutes": 30
+  },
+  {
+   "kind": "clock",
+   "origin": "inferred",
+   "every": 10
+  }
+ ]
+}

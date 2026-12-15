@@ -13,3 +13,7 @@ It covers the psyche, ego, persona, personal and collective unconscious, complex
 ## Daily Jung iPhone widget
 
 `jung-widget/` holds the source of the same daily card as a Home and Lock Screen widget for the Claude app on iPhone and iPad (iOS 26.4 or later): `widget.js` (layout and the 15 ideas, with shortened quotes) and `widget.json` (its settings). It picks the same idea for each date as `widget/index.html`.
+
+## My day iPhone widget
+
+`schedule-widget/` holds the source of a Home and Lock Screen widget for the Claude app on iPhone (iOS 26.4 or later) that shows today's and tomorrow's Google Calendar events as a board, marking the event on now, the next one, clashes and all-day items. Calendar replies used for local checks (`replies.json`) are git-ignored.

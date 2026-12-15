@@ -1,0 +1,59 @@
+{
+  "level": 3,
+  "use": "personal",
+  "core": "today's schedule from Google Calendar in time order, the event on now and the next one with how soon it starts, and what needs attention: clashing events and all-day items due today; each event opens in Calendar",
+  "asked": "",
+  "theme": false,
+  "build": "meeting",
+  "things": ["day ruler of hours", "clock face", "planner page", "sun arc over the day", "sticky note", "train departure board"],
+  "ideas": [
+    {
+      "name": "Day ruler",
+      "body": "a horizontal ruler of the day's hours with event blocks on it and a vermilion now-needle; clashing blocks stack and turn coral",
+      "holds": "blocks are events by start and length, needle is now, coral marks a clash; the next event's name and countdown above",
+      "detail": "no grid, no shadows; 3 tones",
+      "own": false,
+      "ground": "#FFFFFF, #10233F, #2F6BFF, #FF5A3C, dark #0D1420",
+      "type": "default",
+      "rows": "time at left in a fixed column, title, a warning icon after a clash",
+      "fit": 5,
+      "calm": false
+    },
+    {
+      "name": "Sun arc",
+      "body": "a thin arc across the top from sunrise to night, a sun disc at the current hour, event dots along the arc",
+      "holds": "sun is now, dots are events; next event name under the arc",
+      "detail": "no sky gradient",
+      "own": true,
+      "ground": "#FFF6E6, #3B2A10, #FFB020, #E2552D, dark #1A140B",
+      "type": "rounded",
+      "rows": "time, title",
+      "fit": 3,
+      "calm": false
+    },
+    {
+      "name": "Departure board",
+      "body": "dark board with rows like departures: time, event, status word Now, Next, Clash in amber",
+      "holds": "status column shows what needs attention",
+      "detail": "no flip animation, no texture",
+      "own": false,
+      "ground": "#14161B, #F2F2F2, #FFB000, #FF5A3C, dark #0B0C0F",
+      "type": "default",
+      "rows": "time, title, status word",
+      "fit": 4,
+      "calm": false
+    },
+    {
+      "name": "Plain agenda",
+      "body": "white card, ink titles, gray times, a blue dot for the next event",
+      "holds": "next event leads, list below",
+      "detail": "no drawing",
+      "own": false,
+      "ground": "#FFFFFF, #141414, #6B6B6B, #2F6BFF, dark #111111",
+      "type": "default",
+      "rows": "time, title",
+      "fit": 4,
+      "calm": true
+    }
+  ]
+}
