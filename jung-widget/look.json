@@ -1,0 +1,59 @@
+{
+  "level": 3,
+  "use": "personal",
+  "core": "today's Jung idea: its name, a plain one-line meaning, his quote with its Collected Works citation, a question to reflect on, where in the psyche it lives; previous, today and next",
+  "asked": "",
+  "theme": false,
+  "build": "word",
+  "things": ["island in a deep sea", "mandala circle", "illuminated initial letter", "persona mask", "scarab beetle", "dream door"],
+  "ideas": [
+    {
+      "name": "Island depth gauge",
+      "body": "flat island peak rising from a lapis sea, a sea-floor band below; a vermilion dot sits at the depth where today's idea lives",
+      "holds": "dot depth shows conscious, personal or collective layer; name and meaning above the waterline, quote in the sea",
+      "detail": "no waves, sun or texture; 3 flat tones",
+      "own": true,
+      "ground": "#1F3FA6, #142A73, #E6ECFF, #CF3B22, dark #0A1640",
+      "type": "default",
+      "rows": "no rows: one card a day",
+      "fit": 4,
+      "calm": false
+    },
+    {
+      "name": "Illuminated initial",
+      "body": "lapis field with a large vermilion initial square holding the first letter of the idea, gold rule under it",
+      "holds": "initial and name lead; meaning and quote follow in white",
+      "detail": "no ornament or border flourish",
+      "own": false,
+      "ground": "#1F3FA6, #CF3B22, #E2B44B, #FFFFFF, dark #0C1126",
+      "type": "default",
+      "rows": "no rows",
+      "fit": 3,
+      "calm": false
+    },
+    {
+      "name": "Three rings",
+      "body": "three concentric rings for conscious, personal and collective, the day's ring drawn in vermilion, the outer circle gold for the Self",
+      "holds": "lit ring shows the layer; name and quote beside it",
+      "detail": "no labels on rings in small",
+      "own": false,
+      "ground": "#FFFFFF, #1F3FA6, #CF3B22, #B8861B, dark #0C1126",
+      "type": "default",
+      "rows": "no rows",
+      "fit": 3,
+      "calm": false
+    },
+    {
+      "name": "Plain card",
+      "body": "white card, ink name, gray meaning, a lapis quote mark icon",
+      "holds": "name leads, quote below",
+      "detail": "no drawing of the psyche",
+      "own": false,
+      "ground": "#FFFFFF, #141A2E, #4A5270, #1F3FA6, dark #0C1126",
+      "type": "default",
+      "rows": "no rows",
+      "fit": 3,
+      "calm": true
+    }
+  ]
+}

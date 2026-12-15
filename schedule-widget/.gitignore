@@ -1,0 +1,8 @@
+# replies.json holds real calendar data for local checks only; the rest is checker output
+replies.json
+*.svg
+index.html
+preview.json
+start.js
+kept/
+.rounds.json
