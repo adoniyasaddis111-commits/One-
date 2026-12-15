@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daily Jung</title>
+<meta name="claude:search" content="A small daily card widget for Carl Jung's analytical psychology. Each day it shows one idea, such as the shadow, persona, archetypes or synchronicity, with a plain definition, a short quote cited from the Collected Works, a reflection question and a note box, plus a drawing of the psyche as an island in the sea marking where the idea lives. Lapis blue and vermilion, like an illuminated notebook; a quote-of-the-day or flashcard widget.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Spectral:wght@500;600&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1126);--ink:light-dark(#141a2e,#e9ecf6);--soft:light-dark(#4a5270,#aab2cc);--lapis:light-dark(#1f3fa6,#4f74e8);--lapisD:light-dark(#142a73,#0a1640);--ver:light-dark(#cf3b22,#ff6b4f);--gold:light-dark(#b8861b,#e2b44b);--panel:light-dark(#f2f4fb,#151c38);--line:light-dark(#d6dbea,#2a3359);--sky:light-dark(#e6ecff,#1a2550);--land:light-dark(#c9a24a,#8c6d2a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{min-height:100%}
+body{margin:0;background:var(--lapisD);color:var(--ink);font:16px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip;display:flex;flex-direction:column;align-items:center;padding:clamp(20px,5vw,48px) max(16px,4vw)}
+h1{font:600 clamp(32px,6vw,44px)/1.05 Spectral,Georgia,serif;letter-spacing:-.02em;color:#fff;margin:0 0 6px;text-align:center}
+.sub{color:#c9d3ff;margin:0 0 22px;text-align:center;max-width:44ch}
+.card{width:100%;max-width:480px;background:var(--bg);border-radius:18px;overflow:hidden;box-shadow:0 18px 40px rgba(0,0,0,.28)}
+svg{display:block;width:100%;height:auto}
+svg text{font:600 13px "Source Sans 3",sans-serif}
+.body{padding:18px 22px 22px}
+.meta{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--soft);font-size:14px}
+.meta b{color:var(--ver);font-weight:700}
+h2{font:600 32px/1.05 Spectral,Georgia,serif;letter-spacing:-.02em;margin:6px 0 8px}
+.def{margin:0 0 14px}
+blockquote{font:500 18px/1.45 Spectral,Georgia,serif;margin:0 0 14px;padding:2px 0 2px 16px;border-left:4px solid var(--ver)}
+cite{display:block;font:14px "Source Sans 3",sans-serif;color:var(--soft);margin-top:6px;font-style:normal}
+.ask{background:var(--panel);border-radius:12px;padding:12px 14px;margin:0 0 10px}
+.ask p{margin:0 0 8px;font-weight:600}
+label{display:block;font-size:14px;color:var(--soft);margin-bottom:4px}
+textarea{width:100%;min-height:76px;resize:vertical;font:16px/1.45 "Source Sans 3",sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.saved{font-size:13px;color:var(--soft);margin-top:4px;min-height:1.4em}
+nav{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:8px;margin-top:14px}
+button{font:600 15px "Source Sans 3",sans-serif;min-height:44px;border-radius:22px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;padding:0 10px}
+button#today{background:var(--lapis);border-color:var(--lapis);color:#fff}
+button:disabled{opacity:.55;cursor:default}
+button:focus-visible,textarea:focus-visible{outline:3px solid var(--ver);outline-offset:2px}
+.foot{color:#c9d3ff;font-size:14px;margin-top:18px;text-align:center;max-width:52ch}
+@media(prefers-reduced-motion:no-preference){#mk{transition:transform .35s ease}}
+</style>
+</head>
+<body>
+<h1>Daily Jung</h1>
+<p class="sub">One idea from Jung's psychology a day, with his own words and a question to sit with.</p>
+
+<main class="card" aria-live="polite">
+ <svg viewBox="0 0 420 190" role="img" aria-labelledby="figt">
+  <title id="figt">The psyche as an island in the sea, with today's idea marked</title>
+  <defs>
+   <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--lapis)"/><stop offset="1" stop-color="var(--lapisD)"/></linearGradient>
+   <clipPath id="cl"><rect width="420" height="190"/></clipPath>
+  </defs>
+  <g clip-path="url(#cl)">
+   <rect width="420" height="190" fill="var(--sky)"/>
+   <circle cx="330" cy="30" r="14" fill="var(--gold)" opacity=".85"/>
+   <path d="M120 190 C150 130 168 70 210 44 C252 70 270 130 300 190 Z" fill="var(--land)"/>
+   <path d="M210 44 C252 70 270 130 300 190 L262 190 C246 130 232 82 210 44 Z" fill="#000" opacity=".14"/>
+   <rect y="74" width="420" height="116" fill="url(#sea)" opacity=".86"/>
+   <path d="M0 74 Q30 70 60 74 T120 74 T180 74 T240 74 T300 74 T360 74 T420 74" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="2"/>
+   <path d="M0 162 C80 154 140 166 210 160 C290 154 340 166 420 158 L420 190 L0 190 Z" fill="var(--lapisD)"/>
+   <circle id="self" cx="210" cy="104" r="88" fill="none" stroke="var(--gold)" stroke-width="2" stroke-dasharray="5 6"/>
+   <text x="16" y="62" fill="var(--ink)">conscious</text>
+   <text x="16" y="118" fill="#fff">personal unconscious</text>
+   <text x="16" y="180" fill="#fff">collective unconscious</text>
+   <g id="mk"><circle cx="210" cy="0" r="13" fill="none" stroke="var(--ver)" stroke-width="3"/><circle cx="210" cy="0" r="6" fill="var(--ver)"/></g>
+  </g>
+ </svg>
+ <div class="body">
+  <div class="meta"><span id="date"></span><span><b id="where"></b> · <span id="pos"></span></span></div>
+  <h2 id="name"></h2>
+  <p class="def" id="def"></p>
+  <blockquote><span id="quote"></span><cite id="cite"></cite></blockquote>
+  <div class="ask">
+   <p id="ask"></p>
+   <label for="note">Your note for this day</label>
+   <textarea id="note" placeholder="A sentence or two is enough."></textarea>
+   <div class="saved" id="saved"></div>
+  </div>
+  <nav>
+   <button id="prev" type="button">‹ Previous</button>
+   <button id="today" type="button">Today</button>
+   <button id="next" type="button">Next ›</button>
+  </nav>
+ </div>
+</main>
+<p class="foot">Quotes are from <i>The Collected Works of C.G. Jung</i>, cited by volume and paragraph (§). Notes stay in this browser only.</p>
+
+<script>
+{
+const C=[
+ ["The ego","conscious","The part of you that says \"I\": the centre of what you are aware of right now, and the one who decides and acts.","It forms, as it were, the centre of the field of consciousness; and, in so far as this comprises the empirical personality, the ego is the subject of all personal acts of consciousness.","CW 9ii, Aion, §1","What did your ego insist on today, and was it the whole story?"],
+ ["The persona","conscious","The social mask you wear to get along: useful, but not the same as who you are.","The persona is a complicated system of relations between the individual consciousness and society, fittingly enough a kind of mask, designed on the one hand to make a definite impression upon others, and, on the other, to conceal the true nature of the individual.","CW 7, Two Essays on Analytical Psychology, §305","Which mask did you wear most today, and when did it slip?"],
+ ["The shadow","personal","The traits you don't want to see in yourself, pushed out of sight but still at work.","Everyone carries a shadow, and the less it is embodied in the individual’s conscious life, the blacker and denser it is.","CW 11, Psychology and Religion, §131","Who annoyed you out of proportion today? What might they show you about yourself?"],
+ ["Projection","personal","Seeing your own unknown qualities in other people, as if they were theirs.","Projections change the world into the replica of one’s own unknown face.","CW 9ii, Aion, §17","Name one strong judgement you made about someone. Could any of it be yours?"],
+ ["Complexes","personal","Emotionally charged clusters of memories and feelings that can take over, like a button someone presses.","In a word, complexes behave like independent beings.","CW 8, The Structure and Dynamics of the Psyche, §253","When did you react faster or harder than you meant to? What got touched?"],
+ ["The collective unconscious","collective","A deep layer of the mind everyone shares, holding inherited patterns called archetypes.","This collective unconscious does not develop individually but is inherited. It consists of pre-existent forms, the archetypes.","CW 9i, The Archetypes and the Collective Unconscious, §90","Which old story, myth or film character feels most like your life right now?"],
+ ["Anima and animus","collective","The inner figure of the other sex in each person, which balances the conscious attitude.","…just as the man is compensated by a feminine element, so woman is compensated by a masculine one.","CW 9ii, Aion, §27","What side of yourself do you usually leave to other people to carry?"],
+ ["The Self","whole","The whole psyche, conscious and unconscious together, and the centre that organises it.","The self is not only the centre, but also the whole circumference which embraces both conscious and unconscious.","CW 12, Psychology and Alchemy, §44","When did you last feel whole rather than split into roles?"],
+ ["Individuation","whole","The lifelong work of becoming the whole person you already are underneath.","We could therefore translate individuation as ‘coming to selfhood’ or ‘self-realization.’","CW 7, Two Essays on Analytical Psychology, §266","What is one small step toward being more yourself that you could take this week?"],
+ ["Extraversion","conscious","An attitude that turns energy outward, toward people, things and events.","Extraversion is characterized by interest in the external object, responsiveness, and a ready acceptance of external happenings.","CW 6, Psychological Types, §972","What in the outside world gave you energy today?"],
+ ["Introversion","conscious","An attitude that turns energy inward, toward thoughts, feelings and inner images.","Introversion, on the other hand, being directed not to the object but to the subject, and not being oriented by the object, is not so easy to put into perspective.","CW 6, Psychological Types, §976","What did you need time alone to make sense of today?"],
+ ["Dreams compensate","personal","Dreams tend to show what your waking attitude is leaving out, to restore balance.","Dreams, I maintain, are compensatory to the conscious situation of the moment.","CW 8, The Structure and Dynamics of the Psyche, §487","Recall a recent dream. What does it show that your days have been ignoring?"],
+ ["The dream as a door","collective","Dreams are a way into the parts of the soul you can't reach by thinking about them.","The dream is a little hidden door in the innermost and most secret recesses of the soul.","CW 10, Civilization in Transition, §304","Write down one image from a dream, however small, without explaining it."],
+ ["The scarab","whole","Jung's famous case: a beetle tapped at the window while a patient told him her dream of a golden scarab.","I handed the beetle to my patient with the words, ‘Here is your scarab.’ This experience punctured the desired hole in her rationalism and broke the ice of her intellectual resistance.","CW 8, §982","Has an outside event ever answered an inner question at just the right time?"],
+ ["Synchronicity","whole","Meaningful coincidences: an inner state and an outer event that match, with no cause linking them.","Synchronicity therefore means the simultaneous occurrence of a certain psychic state with one or more external events which appear as meaningful parallels to the momentary subjective state.","CW 8, Synchronicity: An Acausal Connecting Principle, §850","Notice one coincidence today. What were you thinking about when it happened?"]
+];
+const Y={conscious:[42,"Conscious"],personal:[104,"Personal unconscious"],collective:[148,"Collective unconscious"],whole:[104,"The whole psyche"]};
+const $=id=>document.getElementById(id);
+const t=new Date(),base=new Date(t.getFullYear(),t.getMonth(),t.getDate());
+let off=0,notes={};
+try{notes=JSON.parse(localStorage.getItem("dailyJung.notes")||"{}")||{}}catch(e){}
+const day=o=>new Date(base.getFullYear(),base.getMonth(),base.getDate()+o);
+const key=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const idx=d=>{const n=Math.round(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5);return((n%C.length)+C.length)%C.length};
+const show=()=>{
+ const d=day(off),i=idx(d),[n,w,df,q,ci,a]=C[i];
+ $("date").textContent=off===0?"Today, "+d.toLocaleDateString(undefined,{weekday:"long",day:"numeric",month:"long"}):d.toLocaleDateString(undefined,{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+ $("where").textContent=Y[w][1];
+ $("pos").textContent="idea "+(i+1)+" of "+C.length;
+ $("name").textContent=n;$("def").textContent=df;
+ $("quote").textContent="“"+q+"”";$("cite").textContent=ci;
+ $("ask").textContent=a;
+ $("note").value=notes[key(d)]||"";$("saved").textContent=notes[key(d)]?"Saved in this browser.":"";
+ $("mk").style.display=w==="whole"?"none":"";
+ $("mk").setAttribute("transform","translate(0 "+Y[w][0]+")");
+ $("self").setAttribute("stroke",w==="whole"?"var(--ver)":"var(--gold)");
+ $("self").setAttribute("stroke-width",w==="whole"?"4":"2");
+ $("next").disabled=off>=0;
+ $("today").disabled=off===0;
+};
+let tm;
+$("note").addEventListener("input",e=>{const k=key(day(off)),v=e.target.value;if(v.trim())notes[k]=v;else delete notes[k];clearTimeout(tm);tm=setTimeout(()=>{try{localStorage.setItem("dailyJung.notes",JSON.stringify(notes));$("saved").textContent=v.trim()?"Saved in this browser.":""}catch(err){$("saved").textContent="This browser can't save notes; copy it somewhere safe."}},400)});
+$("prev").addEventListener("click",()=>{off--;show()});
+$("next").addEventListener("click",()=>{if(off<0){off++;show()}});
+$("today").addEventListener("click",()=>{off=0;show()});
+document.addEventListener("keydown",e=>{if(e.target.tagName==="TEXTAREA")return;if(e.key==="ArrowLeft"){off--;show()}else if(e.key==="ArrowRight"&&off<0){off++;show()}});
+show();
+}
+</script>
+</body>
+</html>
